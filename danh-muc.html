@@ -149,9 +149,7 @@ if(!cat){
   $("ci").textContent=cat.icon;
   $("cn").textContent=cat.name;
   $("cc").textContent=list.length+" sản phẩm";
-  $("chips").innerHTML=cats.map(function(c){
-    return '<a class="chip" href="?c='+encodeURIComponent(c.id)+'" aria-pressed="'+(c.id===cat.id)+'">'+esc(c.icon)+" "+esc(c.name)+'</a>';
-  }).join("");
+  $("chips").innerHTML= "";
   renderGrid();
 }
 function renderGrid(){
