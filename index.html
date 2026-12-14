@@ -87,7 +87,7 @@ tr.total td{border:0;font-weight:800;font-size:1.15rem;color:var(--brand);paddin
 <body>
 <nav><div class="wrap">
   <span class="brand" id="brand"></span>
-  <a class="l" href="#danh-muc">Danh mục</a><a class="l" href="#san-pham">Sản phẩm</a><a class="l" href="#kiem-tra">Kiểm tra mã</a>
+  <a class="l" href="#danh-muc">Danh mục</a><a class="l" href="#kiem-tra">Kiểm tra mã</a>
   <a class="btn" id="zNav" target="_blank" rel="noopener" style="display:none">Chat Zalo</a>
 </div></nav>
 
@@ -112,19 +112,10 @@ tr.total td{border:0;font-weight:800;font-size:1.15rem;color:var(--brand);paddin
 <main class="wrap">
   <section id="danh-muc">
     <h2>Chọn theo danh mục</h2>
-    <p class="lead">Bấm vào một nhóm để mở trang riêng của nhóm đó.</p>
+    <p class="lead">Bấm vào một nhóm để xem sản phẩm của nhóm đó. Trang sẽ mở ở tab mới.</p>
     <div class="tiles" id="tiles"></div>
   </section>
 
-  <section id="san-pham">
-    <h2>Sản phẩm</h2>
-    <p class="lead">Bấm vào sản phẩm để xem mã, giá về tay và đặt hàng.</p>
-    <div class="tools">
-      <div class="chips" id="chips"></div>
-      <input class="search" id="q" placeholder="Tìm theo tên hoặc công dụng" aria-label="Tìm sản phẩm">
-    </div>
-    <div class="grid" id="grid"></div>
-  </section>
 
   <section class="trust" style="padding-top:20px">
     <div><b>Mỗi sản phẩm có một mã</b><span>Mã được ghi trên trang sản phẩm. Đối chiếu với mã trên bao bì.</span></div>
@@ -161,23 +152,6 @@ function renderTiles(){
     return '<a class="tile" href="danh-muc.html?c='+encodeURIComponent(c.id)+'" target="_blank" rel="noopener" style="--c:'+esc(c.color||"#0b5fd8")+'"><span class="i">'+esc(c.icon)+'</span><span class="n">'+esc(c.name)+'</span><span class="c">'+n+' sản phẩm</span></a>';
   }).join("");
 }
-function renderChips(){
-  var h='<button class="chip" data-chip="all" aria-pressed="'+(cur==="all")+'">Tất cả</button>';
-  cats.forEach(function(c){h+='<button class="chip" data-chip="'+esc(c.id)+'" aria-pressed="'+(cur===c.id)+'">'+esc(c.icon)+" "+esc(c.name)+'</button>'});
-  $("chips").innerHTML=h;
-}
-function renderGrid(){
-  var q=$("q").value.trim().toLowerCase();
-  var list=items.filter(function(p){return (cur==="all"||p.cat===cur)&&(p.name+" "+p.use).toLowerCase().indexOf(q)>-1});
-  $("grid").innerHTML=list.length?list.map(function(p){
-    var c=catOf(p.cat);
-    return '<button class="card" data-id="'+esc(p.id)+'"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+'"><span class="b"><span class="tag">'+(c?esc(c.icon)+" "+esc(c.name):"")+'</span><span class="name">'+esc(p.name)+'</span><span class="use">'+esc(p.use)+'</span><span class="price">'+vnd(p.price)+'</span></span></button>';
-  }).join(""):'<div class="empty">Chưa có sản phẩm trong mục này.</div>';
-}
-function setCat(id,scroll){cur=id;renderChips();renderGrid();if(scroll)$("san-pham").scrollIntoView()}
-$("chips").onclick=function(e){var t=e.target.closest("[data-chip]");if(t)setCat(t.dataset.chip,false)};
-$("q").oninput=renderGrid;
-$("grid").onclick=function(e){var c=e.target.closest(".card");if(c)openP(c.dataset.id)};
 
 function openP(id){
   var p=items.filter(function(x){return String(x.id)===String(id)})[0];if(!p)return;
@@ -204,7 +178,7 @@ $("vf").onsubmit=function(e){
     r.innerHTML='<div class="res bad"><b>Không tìm thấy mã này.</b> Kiểm tra lại chữ và số đã nhập'+(zurl?', hoặc <a href="'+esc(zurl)+'" target="_blank" rel="noopener" style="color:inherit">nhắn Zalo cho cửa hàng</a>':'')+' để được hỗ trợ.</div>';
   }
 };
-renderTiles();renderChips();renderGrid();
+renderTiles();
 </script>
 </body>
 </html>
