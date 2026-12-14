@@ -149,7 +149,7 @@ if(!cat){
   $("ci").textContent=cat.icon;
   $("cn").textContent=cat.name;
   $("cc").textContent=list.length+" sản phẩm";
-  $("chips").innerHTML= "";
+  $("chips").innerHTML="";
   renderGrid();
 }
 function renderGrid(){
@@ -162,39 +162,16 @@ function renderGrid(){
 $("q").oninput=renderGrid;
 $("grid").onclick=function(e){var c=e.target.closest(".card");if(c)openP(c.dataset.id)};
 
-
 function openP(pid){
-  var p=items.filter(function(x){return String(x.id)===String(pid)})[0];
-  if(!p)return;
-
-  $("modal").innerHTML=
-    '<img src="'+esc(p.img)+'" alt="'+esc(p.name)+'"><div class="in">'
-    +'<div class="tag">'+esc(cat.icon)+" "+esc(cat.name)+'</div>'
-    +'<h3>'+esc(p.name)+'</h3>'
-    +'<div style="color:var(--muted)">'+esc(p.use)+'</div>'
-    +'<div class="code"><div><span class="k">Mã sản phẩm</span><b>'+esc(p.code)+'</b></div><button id="cp" type="button">Sao chép</button></div>'
-    +'<table><tr><td>Giá sản phẩm</td><td>'+vnd(p.price)+'</td></tr></table>'
-    +'<div class="row">'
-    +(zurl?'<a class="btn" target="_blank" rel="noopener" href="'+esc(zurl)+'">Liên hệ Zalo</a>':'')
-    +'<button class="btn ghost" id="cl" type="button">Đóng</button>'
-    +'</div></div>';
-
+  var p=items.filter(function(x){return String(x.id)===String(pid)})[0];if(!p)return;
+  $("modal").innerHTML='<img src="'+esc(p.img)+'" alt="'+esc(p.name)+'"><div class="in"><div class="tag">'+esc(cat.icon)+" "+esc(cat.name)+'</div><h3>'+esc(p.name)+'</h3><div style="color:var(--muted)">'+esc(p.use)+'</div>'
+  +'<div class="code"><div><span class="k">Mã sản phẩm</span><b>'+esc(p.code)+'</b></div><button id="cp" type="button">Sao chép</button></div>'
+  +'<table><tr class="total"><td>Giá sản phẩm</td><td>'+vnd(p.price)+'</td></tr></table>'
+  +'<div class="row">'+(zurl?'<a class="btn" target="_blank" rel="noopener" href="'+esc(zurl)+'">Đặt hàng qua Zalo</a>':'')+'<button class="btn ghost" id="cl" type="button">Đóng</button></div></div>';
   $("ov").classList.add("open");
-  $("cl").onclick=closeP;
-  $("cl").focus();
-
-  $("cp").onclick=function(){
-    var b=this;
-    try{
-      navigator.clipboard.writeText(p.code).then(function(){
-        b.textContent="Đã sao chép";
-      });
-    }catch(e){
-      b.textContent="Chọn và sao chép mã";
-    }
-  };
+  $("cl").onclick=closeP;$("cl").focus();
+  $("cp").onclick=function(){var b=this;try{navigator.clipboard.writeText(p.code).then(function(){b.textContent="Đã sao chép"})}catch(e){b.textContent="Chọn và sao chép mã"}};
 }
-
 function closeP(){$("ov").classList.remove("open")}
 $("ov").onclick=function(e){if(e.target===$("ov"))closeP()};
 document.onkeydown=function(e){if(e.key==="Escape")closeP()};

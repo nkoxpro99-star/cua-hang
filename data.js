@@ -3,7 +3,7 @@ window.SHOP = {
   "name": "Cửa hàng của tôi",
   "slogan": "Hàng chính hãng, kiểm tra được từng mã",
   "intro": "Chọn theo danh mục, xem giá về tay rõ ràng và nhập mã sản phẩm để đối chiếu với bao bì.",
-  "zalo": ""
+  "zalo": "0823319799"
  },
  "categories": [
   {
